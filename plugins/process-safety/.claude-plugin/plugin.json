@@ -1,0 +1,20 @@
+{
+  "name": "process-safety",
+  "version": "1.0.0",
+  "description": "Prevents Claude Code from accidentally terminating itself or the development environment by blocking dangerous process kill commands",
+  "author": "Anthropic",
+  "keywords": ["safety", "process", "kill", "node", "protection"],
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 hooks/pretooluse.py"
+          }
+        ]
+      }
+    ]
+  }
+}
